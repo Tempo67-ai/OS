@@ -1,0 +1,104 @@
+guest GDB:
+D:\CodexData\2026-12-05\c-users-li-downloads-os-main\work\riscv64-unknown-elf-gcc-8.3.0-2020.04.0-x86_64-w64-mingw32\bin\riscv64-unknown-elf-gdb.exe: warning: Couldn't determine a path for the index cache directory.
+(gdb) (gdb) (gdb) (gdb) Reading symbols from bin/kernel-exit...
+(gdb) add symbol table from file "obj/__user_exit.out"
+Reading symbols from obj/__user_exit.out...
+(gdb) Remote debugging using 127.0.0.1:12346
+warning: Architecture rejected target-supplied description
+0x0000000000001000 in ?? ()
+(gdb) Temporary breakpoint 1 at 0xffffffffc0204646: exception_handler. (2 locations)
+(gdb) Continuing.
+
+Temporary breakpoint 1, exception_handler (tf=tf@entry=0xffffffffc041dd90) at kern\trap\trap.c:116
+116	    if (tf->cause == CAUSE_USER_ECALL && current != NULL && !trap_in_kernel(tf)) {
+(gdb) Temporary breakpoint 2 at 0xffffffffc020482c: file kern\trap/trapentry.S, line 125.
+(gdb) Continuing.
+
+Temporary breakpoint 2, __trapret () at kern\trap/trapentry.S:125
+125	    RESTORE_ALL
+(gdb) Temporary breakpoint 3 at 0x800578: file user\libs\syscall.c, line 15.
+(gdb) Continuing.
+
+Temporary breakpoint 3, syscall (arg5=0, arg4=0, arg3=0, arg2=0, arg1=73, num=30) at user\libs\syscall.c:15
+15	    asm volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3), "r"(a4), "r"(a5) : "memory");
+(gdb) => 0x800578 <sys_putc+12>:	ecall
+(gdb) 
+
+QEMU SHA256 c48991b458984ef7237421d91c884d5db5dd8e6b037d1f7285871dcc70d3dfd5 image base 0x7ff69a5f0000
+Attached; pid = 28820
+Listening on port 12347
+Remote debugging from host 127.0.0.1, port 18700
+host GDB:
+(gdb) (gdb) (gdb) (gdb) (gdb) (gdb) The target architecture is set to "i386:x86-64".
+(gdb) Remote debugging using 127.0.0.1:12347
+warning: No executable has been specified, and target executable D:/CodexData/2026-12-05/c-users-li-downloads-os-main/work/qemu-old/qemu-system-riscv64.exe could not be found.  Try using the "file" command.
+warning: Could not load shared library symbols for 180 libraries, e.g. C:/WINDOWS/SYSTEM32/ntdll.dll.
+Use the "info sharedlibrary" command to see the complete listing.
+Do you need "set solib-search-path" or "set sysroot"?
+0x00007ffa541d6ae1 in ?? ()
+(gdb) Temporary breakpoint 1 at 0x7ff69a89e1a0
+(gdb) 
+
+host GDB:
+(gdb) Continuing.
+[Thread 3332 (id 12) exited]
+[Switching to thread 7 (Thread 29500)]
+
+Thread 7 hit Temporary breakpoint 1, 0x00007ff69a89e1a0 in ?? ()
+(gdb) native interrupt dispatcher: pc=0x9a89e1a0
+(gdb) => 0x7ff69a89e1a0:	push   %r15
+   0x7ff69a89e1a2:	push   %r14
+   0x7ff69a89e1a4:	push   %r13
+(gdb) 
+
+guest GDB:
+(gdb) __alltraps () at kern\trap/trapentry.S:116
+116	    SAVE_ALL
+(gdb) Temporary breakpoint 4 at 0xffffffffc0204646: exception_handler. (2 locations)
+(gdb) Continuing.
+
+Temporary breakpoint 4, exception_handler (tf=0xffffffffc041fee0) at kern\trap\trap.c:116
+116	    if (tf->cause == CAUSE_USER_ECALL && current != NULL && !trap_in_kernel(tf)) {
+(gdb) guest trapframe: scause=0x8 sepc=0x800578
+(gdb) 
+
+guest GDB:
+(gdb) Temporary breakpoint 5 at 0xffffffffc0204886: file kern\trap/trapentry.S, line 127.
+(gdb) Continuing.
+
+Temporary breakpoint 5, __trapret () at kern\trap/trapentry.S:127
+127	    sret
+(gdb) => 0xffffffffc0204886 <__trapret+90>:	sret
+(gdb) 
+
+host GDB:
+(gdb) Breakpoint 2 at 0x7ff69a8aa610
+(gdb) Continuing.
+
+Thread 7 hit Breakpoint 2, 0x00007ff69a8aa610 in ?? ()
+(gdb) native sret helper: pc=0x9a8aa610 priv=1 sepc=0x80057c SPP=0
+(gdb) => 0x7ff69a8aa610:	push   %rdi
+   0x7ff69a8aa611:	push   %rsi
+   0x7ff69a8aa612:	push   %rbx
+(gdb) 
+
+Detaching from process 28820
+host GDB:
+(gdb) Detaching from pid Remote target
+Ending remote debugging.
+[Inferior 1 (Remote target) detached]
+(gdb) 
+
+guest GDB:
+(gdb) sys_putc (c=73) at user\libs\syscall.c:16
+16	    return (int)a0;
+(gdb) returned to U: pc=0x80057c a0=0
+(gdb) => 0x80057c <sys_putc+16>:	sext.w	a0,a0
+(gdb) 
+
+guest GDB:
+(gdb) Detaching from program: D:\CodexData\2026-12-05\c-users-li-downloads-os-main\work\validation\bin\kernel-exit, process 1
+Ending remote debugging.
+[Inferior 1 (process 1) detached]
+(gdb) 
+

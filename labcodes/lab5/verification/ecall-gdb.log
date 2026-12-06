@@ -1,0 +1,22 @@
+add symbol table from file "obj/__user_exit.out"
+0x0000000000001000 in ?? ()
+Breakpoint 1 at 0xffffffffc0204646: exception_handler. (2 locations)
+
+Breakpoint 1, exception_handler (tf=0xffffffffc041fee0) at kern\trap\trap.c:116
+116	    if (tf->cause == CAUSE_USER_ECALL && current != NULL && !trap_in_kernel(tf)) {
+U ecall trap: pc=0x800578 scause=0x8 SPP=0 syscall=30
+   0x800578 <sys_putc+12>:	ecall
+Breakpoint 2 at 0xffffffffc020482c: file kern\trap/trapentry.S, line 125.
+
+Breakpoint 2, __trapret () at kern\trap/trapentry.S:125
+125	    RESTORE_ALL
+return trapframe: sepc=0x80057c SPP=0 a0=0
+Temporary breakpoint 3 at 0x80057c: file user\libs\syscall.c, line 16.
+
+Temporary breakpoint 3, sys_putc (c=73) at user\libs\syscall.c:16
+16	    return (int)a0;
+first instruction back in user mode: pc=0x80057c a0=0
+=> 0x80057c <sys_putc+16>:	sext.w	a0,a0
+[Inferior 1 (process 1) detached]
+D:\CodexData\2026-12-05\c-users-li-downloads-os-main\work\riscv64-unknown-elf-gcc-8.3.0-2020.04.0-x86_64-w64-mingw32\bin\riscv64-unknown-elf-gdb.exe: warning: Couldn't determine a path for the index cache directory.
+warning: Architecture rejected target-supplied description

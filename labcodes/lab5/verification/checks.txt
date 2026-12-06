@@ -1,0 +1,16 @@
+badsegment: PASS
+divzero: PASS
+softint: PASS
+faultread: PASS
+faultreadkernel: PASS
+hello: PASS
+testbss: PASS
+pgdir: PASS
+yield: PASS
+badarg: PASS
+exit: PASS
+spin: PASS
+forktest: PASS
+forktree: PASS (additional course program)
+waitkill: PASS (additional course program)
+cowtest: PASS (copy-on-write, kernel copyout and final page reclamation)

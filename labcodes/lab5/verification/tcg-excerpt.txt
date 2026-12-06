@@ -1,0 +1,5 @@
+0xffffffffc0204886:  10200073          sret                    
+0x00800578:  00000073          ecall                   
+riscv_cpu_do_interrupt: hart:0, async:0, cause:0000000000000008, epc:0x0000000000800578, tval:0x0000000000000000, desc=user_ecall
+0x0080057c:  2501              sext.w                  a0,a0
+call sret,$0x0,$1,pc,env

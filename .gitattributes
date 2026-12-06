@@ -14,3 +14,8 @@ labcodes/lab3/report/images/** binary
 labcodes/lab4/** text eol=lf
 labcodes/lab4/report/logs/*.log -text -whitespace
 labcodes/lab4/report/demo-validation/*.log -text -whitespace
+
+# Lab5 raw QEMU serial evidence retains original whitespace.
+labcodes/lab5/** text eol=lf
+labcodes/lab5/verification/*.log -text -whitespace
+labcodes/lab5/verification/*.txt -text -whitespace
